@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html   xmlns:th="http://www.thymeleaf.org"> <!--import kel ki ya page mdhe thymleaf used krtoy  -->
+
+<head>
+
+
+
+
+
+
+
+<!-- mi add kel -->
+
+<style>
+#toast-container > .toast-success {
+    background-color: #198754 !important;
+    color: white !important;
+    opacity: 1 !important;
+}
+
+.toast-message {
+    color: white !important;
+    font-weight: bold;
+}
+</style>
+
+<!-- mi add kel juna-->
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css">
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+
+<!-- old aahe khalcha -->
+<meta charset="UTF-8">
+<title>EduTrack-Student Management Portal  </title>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.4.1/dist/css/bootstrap.min.css" 
+integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" 
+crossorigin="anonymous">
+</head>
+
+
+
+<!-- mi takla -->
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+
+<script th:inline="javascript">
+document.addEventListener("DOMContentLoaded", function () {
+
+    let msg = /*[[${success}]]*/ "";
+   
+
+    toastr.options = {
+        closeButton: true,
+        progressBar: true,
+        positionClass: "toast-top-right",
+        timeOut: "3000"
+    };
+
+    if (msg === "Student Added")
+        toastr.success("Student added successfully!");
+
+    else if (msg === "Student Updated")
+        toastr.success("Student updated successfully!");
+
+    else if (msg === "Student Deleted")
+        toastr.success("Student deleted successfully!");
+});
+</script>
+
+<body>
+             
+             
+             
+     <nav class="navbar navbar-expand-md bg-dark navbar-dark">
+
+    <a class="navbar-brand" href="#">
+              EduTrack-Student Management Portal
+    </a>
+
+    <button class="navbar-toggler" type="button"
+            data-toggle="collapse"
+            data-target="#collapsibleNavbar">
+        <span class="navbar-toggler-icon"></span>
+    </button>
+
+<!--  Navbar links -->
+
+    <div class="collapse navbar-collapse" id="collapsibleNavbar">
+        <ul class="navbar-nav">
+        <li class="nav-item"><a th:href="@{/students}"> EduTrack-Student Management</a></li>
+        
+        </ul>
+    </div>
+
+</nav>
+             
+       <div class="container">
+       <div class="text-center">
+       <h2> Student List</h2>
+       </div>
+       
+       
+    
+    <div class="row">
+       <div class="col-clg-3">
+       <a th:href="@{/students/new}" class="btn btn-primary btn-sm mb-3" >Add Student</a>
+       </div>
+       
+       
+       
+
+    <div class="col-lg-9 text-end">
+        <form th:action="@{/students/search}" method="get" class="d-inline">
+
+            <input type="text"
+                   name="keyword"
+                   placeholder="Search Student">
+
+            <button type="submit"
+                    class="btn btn-primary btn-sm">
+                Search
+            </button>
+
+        </form>
+    </div>
+
+</div>
+       
+       
+            <table class="table table-striped table-bordered">
+                 <thead class="thead-dark">
+                 
+
+
+           
+                
+
+    <tr>
+    <th>First Name</th>
+    <th>Last Name</th>
+    <th>Email</th>
+
+    <th>Mobile No</th>
+    <th>Address</th>
+    <th>Gender</th>
+    <th>Date of Birth</th>
+
+    <th>Course</th>
+    <th>Branch</th>
+    <th>Year</th>
+    <th>Roll No</th>
+    <th>Action</th>
+    
+
+    
+</tr>
+                 </thead>
+                 <tbody>
+
+                 <tr th:each="student:${students}"> 
+                 
+                 <td th:text="${student.firstName}"></td>
+                 <td th:text="${student.lastName}"></td>
+                 <td th:text="${student.email}"></td>
+                 
+                 <td th:text="${student.mobileNo}"></td>
+                 <td th:text="${student.address}"></td>
+                 <td th:text="${student.gender}"></td>
+                 <td th:text="${student.dateOfBirth}"></td>
+
+                 <td th:text="${student.course}"></td>
+                 <td th:text="${student.branch}"></td>
+                 <td th:text="${student.year}"></td>
+                 <td th:text="${student.rollNo}"></td>
+                 
+                 
+                 
+     <td>
+     
+    <div class="btn-group" role="group">
+        <a th:href="@{/students/edit/{id}(id=${student.id})}" 
+           class="btn btn-info btn-sm">
+            Update
+        </a>
+
+        <a th:href="@{/students/{id}(id=${student.id})}" 
+           class="btn btn-danger btn-sm">
+            Delete
+        </a>
+    </div>
+</td>
+                 
+                
+                </tr>
+
+</tbody>
+
+ </table>
+         <!-- Pagignation code -->
+ 
+ <div th:if="${currentPage != null}">
+<div class="d-flex justify-content-center mt-3">
+
+    <a th:if="${currentPage > 0}"
+       th:href="@{/page/{pageNo}(pageNo=${currentPage - 1})}"
+       class="btn btn-primary btn-sm">
+        Previous
+    </a>
+
+    <span class="btn btn-secondary btn-sm mx-2">
+        Page [[${currentPage + 1}]] of [[${totalPages}]]
+    </span>
+
+    <a th:if="${currentPage < totalPages - 1}"
+       th:href="@{/page/{pageNo}(pageNo=${currentPage + 1})}"
+       class="btn btn-primary btn-sm">
+        Next
+    </a>
+</div>
+</div>
+   </div>
+</body>
+</html>
